@@ -1,0 +1,87 @@
+
+@if (product(); as product) {
+  <app-breadcrumbs [category]="product.category ?? null" [productTitle]="product.title ?? null"></app-breadcrumbs>
+  <section class="product-layout">
+    <!-- Image-->
+    <div class="image">
+      <img [src]="product.images?.[0]">
+    </div>
+
+    <!-- Product Infos-->
+    <div class="product-info">
+      <!-- Header-->
+      <div class="product-header">
+        <h1 class="mat-headline-large">
+          {{ product.title }}
+        </h1>
+        <p class="product-brand">
+          {{ product.brand }}
+        </p>
+        <mat-chip>{{ product.category | capitalize }}</mat-chip>
+      </div>
+
+      <!--Rating-->
+      <div class="product-rating">
+        <div class="rating">
+          <mat-icon fontIcon="star"></mat-icon>
+          <span>{{ product.rating }}</span>
+        </div>
+        <span class="rating-separator">·</span>
+        <p>{{ product.reviews?.length }} Reviews</p>
+      </div>
+
+      <!-- Preis-->
+      <div class="product-price">
+        @if (hasDiscount()) {
+          <div class="price-old-row">
+            <p class="old-price">EUR {{ nonReducedPrice() }}.-</p>
+            <span class="discount-badge">-{{ product.discountPercentage }}%</span>
+          </div>
+        }
+        <h2 class="current-price">EUR {{ product.price }}.-</h2>
+      </div>
+
+      <!--Description-->
+      <div class="description">
+        <p>{{ product.description }}</p>
+      </div>
+
+      <!-- Purchase-->
+      <div class="purchase">
+        <div class="availability">
+          <!--stock, availability-status-->
+          <mat-chip>{{ product.availabilityStatus }}</mat-chip>
+        </div>
+        <div class="quantity-block">
+          <p class="quantity-label">Quantity</p>
+          <app-quantity-selector [maxQuantity]="product.stock" [productQuantity]="productQuantity()" (increment)="increaseQuantity()" (decrement)="decreaseQuantity()" ></app-quantity-selector>
+        </div>
+        <!--Button-->
+        <button mat-flat-button class="add-to-cart-button" (click)="addToCart(product, productQuantity() )">Add to cart</button>
+      </div>
+
+      <mat-divider></mat-divider>
+
+
+
+      <!--
+      shippingInformation
+  warrantyInformation
+  returnPolicy-->
+      <div class="meta-info">
+        <p><strong>Shipping: </strong>{{ product.shippingInformation}}</p>
+        <p><strong>Warranty: </strong>{{product.warrantyInformation}}</p>
+        <p><strong>Returns: </strong>{{product.returnPolicy}}</p>
+      </div>
+    </div>
+
+
+  </section>
+
+} @else {
+
+  <p>Produkt wird geladen...</p>
+
+}
+
+

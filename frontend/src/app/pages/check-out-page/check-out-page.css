@@ -1,0 +1,38 @@
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.checkout-form-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.checkout-summary-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.order-error {
+  color: #b91c1c;
+}
+
+.checkout-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-start;
+}
+
+@media (max-width: 768px) {
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-actions button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,16 @@
+<div class="list-item-layout">
+  <img
+    class="thumbnail"
+    [src]="cartItem().thumbnail"
+    [alt]="cartItem().productName" />
+  <p class="product-name">{{ cartItem().productName }}</p>
+  <div class="quantity-selector">
+    <app-quantity-selector [productQuantity]="cartItem().quantity" (increment)="onIncreaseQuantity()"
+                           (decrement)="onDecreaseQuantity()"></app-quantity-selector>
+  </div>
+  <button matIconButton aria-label="remove product from cart">
+    <mat-icon class="material-symbols-outlined" (click)="onRemoveItem()">delete</mat-icon>
+  </button>
+  <p class="price">{{ cartItem().price }}</p>
+  <p class="item-total">{{ itemTotal() }}</p>
+</div>

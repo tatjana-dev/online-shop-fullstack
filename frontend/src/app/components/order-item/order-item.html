@@ -1,0 +1,16 @@
+<div class="order-item">
+  <img class="product-image" [src]="item().thumbnail" [alt]="item().productName">
+  <div class="product-info">
+    <div class="product-name">
+      {{ item().productName }}
+    </div>
+    <div class="product-details">
+      {{ item().quantity }} x {{ item().price | currency: 'EUR' }}
+    </div>
+  </div>
+  <div class="product-total">
+    {{ totalPrice() | currency: 'EUR' }}
+  </div>
+
+</div>
+

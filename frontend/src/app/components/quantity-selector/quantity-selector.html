@@ -1,0 +1,13 @@
+
+  <div class="quantity-selector">
+    <button matIconButton [disabled]="minusDisabled()" (click)="onDecreaseQuantity()"
+            aria-label="decrease quantity">
+      <mat-icon>remove</mat-icon>
+    </button>
+    <span class="quantity-value">{{ productQuantity() }}</span>
+    <button matIconButton [disabled]="plusDisabled()" aria-label="increase quantity"
+            (click)="onIncreaseQuantity()">
+      <mat-icon>add</mat-icon>
+    </button>
+  </div>
+

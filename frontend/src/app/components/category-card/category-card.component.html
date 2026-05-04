@@ -1,0 +1,11 @@
+<mat-card class="category-card" appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>{{productCategory().name}}</mat-card-title>
+  </mat-card-header>
+  <img mat-card-image [src]="productCategory().imageUrl" alt="product">
+  <mat-card-actions>
+    <button matButton [routerLink]="['productList', productCategory().slug]">Show products</button>
+  </mat-card-actions>
+</mat-card>
+
+

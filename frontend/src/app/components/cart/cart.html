@@ -1,0 +1,29 @@
+<h1>Shopping cart</h1>
+@if (totalItems() === 0) {
+  <p>Your cart is empty</p>
+    } @else {
+  <p>Total items: {{ totalItems() }}</p>
+  <div class="cart-layout">
+    <div class="cart-items">
+      <h2>Products</h2>
+      <div class="header-row">
+        <span class="product-name">Product</span>
+        <span class="quantity-control">Quantity</span>
+        <span class="delete" aria-hidden="true"></span>
+        <span class="price">Price</span>
+        <span class="total">Total</span>
+      </div>
+      @for (item of cartItems(); track item.productId) {
+        <app-cart-list-item [cartItem]="item" (increaseQuantity)="handleIncreaseQuantity($event)" (decreaseQuantity)="handleDecreaseQuantity($event)" (removeItem)="handleRemoveFromCart($event)" ></app-cart-list-item>
+      }
+      <!-- TotalPrice unter ItemTotals-->
+
+
+    </div>
+    <div class="cart-summary">
+      <app-price-summary [itemTotal]="totalItems()" [totalPrice]="totalPrice()" buttonLabel="Go to checkout" (buttonClick)="goToCheckout()" ></app-price-summary>
+    </div>
+
+  </div>
+}
+

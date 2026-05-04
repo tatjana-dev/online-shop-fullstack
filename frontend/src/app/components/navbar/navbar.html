@@ -1,0 +1,57 @@
+<mat-toolbar>
+  <div class="navbar-left">
+    <a class="brand-link" [routerLink]="['/']" aria-label="Home">
+      <mat-icon fontSet="material-symbols-outlined">
+        local_convenience_store
+      </mat-icon>
+      <span class="brand">My Shop</span>
+    </a>
+  </div>
+
+  <span class="spacer"></span>
+
+  <div class="navbar-right">
+    @if (!userStore.isLoggedIn()) {
+      <button
+        mat-button
+        class="login-button"
+        [routerLink]="['/login']"
+        [queryParams]="{ returnUrl: router.url }"
+      >
+        Login
+      </button>
+    }
+
+    @if (userStore.isLoggedIn()) {
+      <!--Desktop-->
+      <div class="user-section desktop-only">
+        <mat-icon fontSet="material-symbols-outlined">account_circle</mat-icon>
+        <span class="welcome-text">
+          Hello, {{ userStore.currentUser()?.firstName }}
+        </span>
+        <button mat-button class="logout-button" (click)="onLogout()">
+          Logout
+        </button>
+      </div>
+      <!-- Mobile-->
+      <button mat-icon-button class="mobile-only" [matMenuTriggerFor]="userMenu" aria-label="User menu">
+        <mat-icon fontSet="material-symbols-outlined">account_circle</mat-icon>
+      </button>
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item (click)="onLogout()">
+          Logout
+        </button>
+      </mat-menu>
+    }
+
+    <button matIconButton class="icon cart-button" aria-label="Cart" [routerLink]="['/cart']">
+      <mat-icon
+        fontSet="material-symbols-outlined"
+        [matBadgeHidden]="!showBadge()"
+        [matBadge]="numberOfCartItems()"
+      >
+        shopping_cart
+      </mat-icon>
+    </button>
+  </div>
+</mat-toolbar>

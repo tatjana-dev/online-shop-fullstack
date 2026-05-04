@@ -1,0 +1,64 @@
+.register-page {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 1.5rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+button {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+h1 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.login-text {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.login-text a {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.error-text {
+  font-size: 12px;
+  margin-top: -0.75rem;
+  margin-bottom: 0.75rem;
+  color: #ba1a1a;
+}
+
+.auth-error {
+
+  background: #fdecea;
+
+  color: #b3261e;
+
+  padding: 0.75rem;
+
+  border-radius: 4px;
+
+  font-size: 0.9rem;
+
+}
+

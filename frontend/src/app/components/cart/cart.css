@@ -1,0 +1,43 @@
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.header-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) 140px 40px 90px 110px;
+  align-items: center;
+  gap: 0.75rem;
+
+  padding: 0 0 0 0.75rem;
+
+  border-bottom: 1px solid #e5e7eb;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.header-row .price,
+.header-row .total {
+  text-align: center;
+}
+
+.header-row .quantity-control {
+  text-align: center;
+}
+
+.cart-summary {
+  min-width: 0;
+}
+
+
+@media (max-width: 768px) {
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .header-row {
+    display: none;
+  }
+}

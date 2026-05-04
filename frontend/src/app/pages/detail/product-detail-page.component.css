@@ -1,0 +1,181 @@
+.product-layout{
+  margin-top: 35px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .product-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.product-header{
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: flex-start;
+}
+
+.product-header h1{
+  line-height: 1.2;
+}
+
+.product-header h1,
+.product-brand {
+  margin: 0;
+}
+
+.product-header mat-chip {
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+.product-brand {
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.product-rating{
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.product-rating p{
+  margin: 0;
+  color: #777;
+  font-size: 0.95rem;
+}
+
+.rating-separator {
+  color: #aaa;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.rating mat-icon{
+  color: #f5b301;
+}
+
+.rating span {
+  font-weight: 500;
+}
+
+.product-price{
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.product-price h2, .product-price p{
+  margin: 0;
+}
+
+.price-old-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.old-price{
+  text-decoration: line-through;
+  color: #888;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.current-price {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.description{
+  margin-bottom: 2rem;
+}
+
+.description p{
+  margin: 0;
+  color: #444;
+  line-height: 1.5;
+  max-width: 45ch;
+}
+
+.discount-badge {
+  background: red;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.purchase{
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.availability{
+  margin: 0;
+}
+
+
+
+.quantity-block {
+  margin: 0;
+}
+
+.quantity-label{
+  margin: 0 0 0.4rem 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.add-to-cart-button{
+  margin-top: 0.25rem;
+  min-width: 180px;
+  min-height: 48px;
+  font-weight: 600;
+}
+
+.meta-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.meta-info p {
+  margin: 0;
+  color: #555;
+  line-height: 1.4;
+}
+
+.meta-info strong {
+  font-weight: 600;
+  color: #333
+}
+
+
+

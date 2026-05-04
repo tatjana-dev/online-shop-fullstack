@@ -1,0 +1,53 @@
+
+
+@if (!order()) {
+  <p>No order found.</p>
+} @else {
+  <section class="success-header">
+    <div class="success-icon">✓</div>
+    <div>
+      <h1>Thank you for your order!</h1>
+      <p class="success-message">Your order was placed successfully.</p>
+    </div>
+  </section>
+
+  <div class="order-success-layout">
+    <section class="order-info-card">
+      <h2>Order Details</h2>
+
+      <p>
+        <strong>Order ID:</strong>
+        {{ order()!.id }}
+      </p>
+
+      <p>
+        <strong>Date:</strong>
+        {{ order()!.createdAt | date:'medium' }}
+      </p>
+
+      <h2>Shipping Address</h2>
+
+      <p>{{ order()!.shippingAddress.street }}</p>
+      <p>
+        {{ order()!.shippingAddress.zipCode }}
+        {{ order()!.shippingAddress.city }}
+      </p>
+      <p>{{ order()!.shippingAddress.country }}</p>
+    </section>
+
+    <section class="order-summary-card">
+      <app-price-summary
+        [itemTotal]="totalItems()"
+        [totalPrice]="order()!.totalAmount"
+      />
+    </section>
+  </div>
+
+  <section class="order-items-section">
+    <h2>Items</h2>
+
+    @for (item of order()!.items; track item.productId) {
+      <app-order-item [item]="item" />
+    }
+  </section>
+}

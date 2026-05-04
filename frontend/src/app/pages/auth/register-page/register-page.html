@@ -1,0 +1,104 @@
+<div class="register-page">
+  <mat-card class="register-card">
+    <h1>Registration</h1>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmitRegistration()">
+      <!--FirstName-->
+      <mat-form-field appearance="outline">
+        <mat-label>First name:</mat-label>
+        <input matInput id="firstName" type="text" formControlName="firstName">
+        @if (firstName.invalid && submitted) {
+          <mat-error>
+            @if (firstName.hasError('required')) {
+              <span>Name is required.</span>
+            }
+          </mat-error>
+        }
+      </mat-form-field>
+      <!--LastName-->
+      <mat-form-field appearance="outline">
+        <mat-label>Last name</mat-label>
+        <input matInput id="lastName" type="text" formControlName="lastName">
+        @if (lastName.invalid && submitted) {
+          <mat-error>
+            @if (lastName.hasError('required')) {
+              <span>Name is required.</span>
+            }
+          </mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Email -->
+      <mat-form-field appearance="outline">
+        <mat-label>Email:</mat-label>
+        <input matInput id="email" type="email" formControlName="email">
+        @if (email.invalid && submitted) {
+          <mat-error>
+            @if (email.hasError('required')) {
+              <span>Email is required.</span>
+            }
+            @if (email.hasError('email')) {
+              <span>Please enter a valid email address.</span>
+            }
+          </mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Password-->
+      <mat-form-field appearance="outline">
+        <mat-label>Password:</mat-label>
+        <input matInput id="password" type="password" formControlName="password">
+        @if (password.invalid && submitted) {
+          <mat-error>
+            @if (password.hasError('required')) {
+              <span>Password is required.</span>
+            }
+            @if (password.hasError('minlength')) {
+              <span>Password must be at least 5 characters.</span>
+            }
+          </mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Email Confirmation-->
+      <mat-form-field appearance="outline">
+        <mat-label>Confirm password:</mat-label>
+        <input matInput id="passwordConfirmation" type="password" formControlName="confirmPassword">
+        @if (confirmPassword.invalid && submitted) {
+          <mat-error>
+            @if (confirmPassword.hasError('required')) {
+              <span>Password is required.</span>
+            }
+            @if (confirmPassword.hasError('minlength')) {
+              <span>Password must be at least 5 characters.</span>
+            }
+          </mat-error>
+        }
+      </mat-form-field>
+      <!-- Password mismatch error-->
+      @if (!confirmPassword.hasError('required') &&
+      !confirmPassword.hasError('minlength') &&
+      registerForm.hasError('passwordsMismatch') &&
+      submitted) {
+        <div class="error-text">
+          <span>Passwords do not match.</span>
+        </div>
+      }
+      <!-- Registration Error-->
+      @if (authError) {
+        <div class="auth-error">
+          {{ authError }}
+        </div>
+      }
+
+      <!-- Button-->
+      <button mat-flat-button color="primary" type="submit">Register</button>
+
+      <!-- Login-Text-->
+      <p class="login-text">Already have an account?<a [routerLink]="['/login']"> Sign in</a></p>
+
+    </form>
+
+  </mat-card>
+</div>
+

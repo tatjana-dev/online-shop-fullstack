@@ -1,0 +1,6 @@
+
+<div class="categories">
+  @for (productCategory of productCategories(); track productCategory.slug) {
+    <app-category-card [productCategory]="productCategory"></app-category-card>
+  }
+</div>

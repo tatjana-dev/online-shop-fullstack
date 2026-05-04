@@ -1,0 +1,18 @@
+<nav>
+  @for (item of breadcrumbs(); track item.url; let last = $last) {
+    <span>
+      @if (!last) {
+        <a [routerLink]="item.url">{{ item.label | capitalize }}</a>
+      }
+
+      @if (last) {
+        <span>{{ item.label | capitalize }}</span>
+      }
+
+      @if (!last) {
+        <span> > </span>
+      }
+    </span>
+  }
+</nav>
+

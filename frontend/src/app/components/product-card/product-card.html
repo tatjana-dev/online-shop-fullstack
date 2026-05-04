@@ -1,0 +1,42 @@
+
+<mat-card class="product-card" appearance="outlined" [routerLink]="['/product', product().id]">
+  <img
+    mat-card-image
+    [src]="product().thumbnail"
+    alt="Product Image"
+  />
+  <mat-card-content>
+    <div class="title-row">
+
+      <div>
+        <mat-card-title>{{product().title}}</mat-card-title>
+        <mat-card-subtitle>{{product().brand}}</mat-card-subtitle>
+      </div>
+
+      @if (product().discountPercentage > 0){
+        <span class="discount-badge">-{{product().discountPercentage}}%</span>
+      }
+
+    </div>
+
+    <div class="meta-row">
+
+      <div class="product-price">EUR {{product().price}}.-</div>
+
+      <div class="rating">
+        <mat-icon fontIcon="star"></mat-icon>
+        <span>{{product().rating}}</span>
+      </div>
+
+    </div>
+
+  </mat-card-content>
+
+  <mat-card-actions>
+
+    <button mat-flat-button (click)="onAddToCart($event)" >Add to cart</button>
+
+  </mat-card-actions>
+
+</mat-card>
+

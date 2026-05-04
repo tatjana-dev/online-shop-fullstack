@@ -1,0 +1,31 @@
+  <mat-card>
+    <mat-card-title>Summary</mat-card-title>
+    <mat-card-content>
+      <div class="summary-row">
+        <span>Items</span>
+        <span>{{ itemTotal() }}</span>
+      </div>
+
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>{{ totalPrice() | currency:'EUR':'symbol':'1.2-2' }}</span>
+      </div>
+
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span>Free</span>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-row total-row">
+        <span>Total</span>
+        <span>{{ totalPrice() | currency:'EUR':'symbol':'1.2-2' }}</span>
+      </div>
+    </mat-card-content>
+
+    @if (buttonLabel()) {
+      <mat-card-actions>
+        <button mat-flat-button color="primary" (click)="onButtonClick()" >{{buttonLabel()}}</button>
+      </mat-card-actions>
+    }
+  </mat-card>
+

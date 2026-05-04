@@ -1,0 +1,81 @@
+<h1>Checkout</h1>
+<div class="checkout-layout">
+  <section class="checkout-form-section">
+    <form [formGroup]="checkoutForm" (ngSubmit)="onPlaceOrder()" id="checkoutForm">
+      <!-- Customer Information-->
+      <h2>Customer Information</h2>
+
+      <mat-form-field appearance="outline">
+        <mat-label>First name</mat-label>
+        <input matInput formControlName="firstName" readonly>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Last name</mat-label>
+        <input matInput formControlName="lastName" readonly>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" readonly>
+      </mat-form-field>
+      <h2>Shipping Address</h2>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Street</mat-label>
+        <input matInput formControlName="street" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>City</mat-label>
+        <input matInput formControlName="city" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>ZIP Code</mat-label>
+        <input matInput formControlName="zipCode" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Country</mat-label>
+        <input matInput formControlName="country" />
+      </mat-form-field>
+
+      <h2>Payment Method</h2>
+
+      <mat-radio-group formControlName="paymentMethod">
+        <mat-radio-button value="creditCard">
+          Credit Card
+        </mat-radio-button>
+        <mat-radio-button value="paypal">
+          PayPal
+        </mat-radio-button>
+        <mat-radio-button value="invoice">
+          Invoice
+        </mat-radio-button>
+      </mat-radio-group>
+
+      @if (orderError) {
+        <p class="order-error">{{ orderError }}</p>
+      }
+    </form>
+
+  </section>
+  <section class="checkout-summary-section">
+    <h2>Order Summary</h2>
+    @if (cartStore.cartItems().length === 0) {
+      <p>Your cart is empty.</p>
+    } @else {
+      @for (item of cartStore.cartItems(); track item.productId) {
+        <app-order-item [item]="item"></app-order-item>
+      }
+    }
+    <app-price-summary [itemTotal]="cartStore.totalItems()" [totalPrice]="cartStore.totalPrice()"></app-price-summary>
+
+  </section>
+</div>
+
+<div class="checkout-actions">
+  <button mat-flat-button color="primary" type="submit" form="checkoutForm">
+    Place Order
+  </button>
+</div>
+

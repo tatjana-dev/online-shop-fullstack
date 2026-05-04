@@ -1,0 +1,10 @@
+<h1>Category: {{categoryName | capitalize}}</h1>
+<p>Number of products: {{numberOfProducts()}}</p>
+
+<app-breadcrumbs></app-breadcrumbs>
+
+<div class="products">
+@for (product of products(); track product.id){
+  <app-product-card [product]="product" (addToCart)="handleAddToCart($event)"></app-product-card>
+}
+</div>
