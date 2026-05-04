@@ -15,7 +15,9 @@ export interface ProductsResponse {
 })
 export class ProductService {
   private httpClient: HttpClient = inject(HttpClient);
-  private baseUrl = 'https://dummyjson.com/products';
+  //private baseUrl = 'https://dummyjson.com/products';
+
+  private readonly baseUrl = 'http://localhost:8080/api/products';
 
   getAllCategories(): Observable<ProductCategory[]> {
     return this.httpClient.get<ProductCategory[]>(`${this.baseUrl}/categories`);
