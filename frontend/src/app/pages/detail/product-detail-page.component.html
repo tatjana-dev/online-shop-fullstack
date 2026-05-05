@@ -1,6 +1,6 @@
 
 @if (product(); as product) {
-  <app-breadcrumbs [category]="product.category ?? null" [productTitle]="product.title ?? null"></app-breadcrumbs>
+  <app-breadcrumbs [category]="product.categorySlug ?? null" [productTitle]="product.title ?? null"></app-breadcrumbs>
   <section class="product-layout">
     <!-- Image-->
     <div class="image">
@@ -17,7 +17,7 @@
         <p class="product-brand">
           {{ product.brand }}
         </p>
-        <mat-chip>{{ product.category | capitalize }}</mat-chip>
+        <mat-chip>{{ product.categoryName | capitalize }}</mat-chip>
       </div>
 
       <!--Rating-->
@@ -27,7 +27,7 @@
           <span>{{ product.rating }}</span>
         </div>
         <span class="rating-separator">·</span>
-        <p>{{ product.reviews?.length }} Reviews</p>
+        <p>{{ product.reviewCount }} Reviews</p>
       </div>
 
       <!-- Preis-->

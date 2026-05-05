@@ -3,6 +3,8 @@ package com.example.backend.product.entity;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "products")
@@ -34,10 +36,19 @@ public class Product {
     @Column(nullable = false)
     private String thumbnail;
 
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ProductImage> images = new ArrayList<>();
+
+    private String availabilityStatus;
+    private String shippingInformation;
+    private String returnPolicy;
+    private String warrantyInformation;
+    private Integer reviewCount;
+
     protected Product() {
     }
 
-    public Product(String title, String description, BigDecimal price, BigDecimal discountPercentage, BigDecimal rating, Integer stock, String brand, String categoryName, String categorySlug, String thumbnail) {
+    public Product(String title, String description, BigDecimal price, BigDecimal discountPercentage, BigDecimal rating, Integer stock, String brand, String categoryName, String categorySlug, String thumbnail, String availabilityStatus, String shippingInformation, String warrantyInformation, String returnPolicy, Integer reviewCount ) {
         this.title = title;
         this.description = description;
         this.price = price;
@@ -48,6 +59,11 @@ public class Product {
         this.categoryName = categoryName;
         this.categorySlug = categorySlug;
         this.thumbnail = thumbnail;
+        this.availabilityStatus = availabilityStatus;
+        this.shippingInformation = shippingInformation;
+        this.warrantyInformation = warrantyInformation;
+        this.returnPolicy = returnPolicy;
+        this.reviewCount = reviewCount;
     }
 
     public Long getId() {
@@ -92,5 +108,34 @@ public class Product {
 
     public String getThumbnail() {
         return thumbnail;
+    }
+
+    public Integer getReviewCount() {
+        return reviewCount;
+    }
+
+    public String getReturnPolicy() {
+        return returnPolicy;
+    }
+
+    public String getAvailabilityStatus() {
+        return availabilityStatus;
+    }
+
+    public String getShippingInformation() {
+        return shippingInformation;
+    }
+
+    public String getWarrantyInformation() {
+        return warrantyInformation;
+    }
+
+    public void addImage(ProductImage image) {
+        images.add(image);
+        image.setProduct(this);
+    }
+
+    public List<ProductImage> getImages() {
+        return images;
     }
 }

@@ -4,7 +4,13 @@ import { Pipe, PipeTransform } from '@angular/core';
   name: 'capitalize',
 })
 export class CapitalizePipe implements PipeTransform {
-  transform(str: string): string {
-    return str.charAt(0).toUpperCase() + str.slice(1);
+  transform(str: string | null | undefined): string {
+    if(!str) return '';
+
+    return str
+      .replaceAll('-', ' ')
+      .split(' ')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      .join(' ');
   }
 }

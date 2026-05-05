@@ -3,6 +3,7 @@ package com.example.backend.product;
 import com.example.backend.product.dto.dummyjson.DummyJsonProduct;
 import com.example.backend.product.dto.dummyjson.DummyJsonProductsResponse;
 import com.example.backend.product.entity.Product;
+import com.example.backend.product.entity.ProductImage;
 import com.example.backend.product.repository.ProductRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
@@ -49,7 +50,12 @@ public class ProductSeeder implements CommandLineRunner {
     }
 
     private Product mapToProductEntity(DummyJsonProduct productResponse) {
-        return new Product(
+
+        Integer reviewCount = productResponse.reviews() == null
+                ? 0
+                : productResponse.reviews().size();
+
+        Product product = new Product(
                 productResponse.title(),
                 productResponse.description(),
                 productResponse.price(),
@@ -61,7 +67,23 @@ public class ProductSeeder implements CommandLineRunner {
                 this.createCategoryName(productResponse.category()),
                 //CategorySlug
                 productResponse.category(),
-                productResponse.thumbnail());
+                productResponse.thumbnail(),
+                productResponse.availabilityStatus(),
+                productResponse.shippingInformation(),
+                productResponse.warrantyInformation(),
+                productResponse.returnPolicy(),
+                reviewCount
+                );
+
+        List<String> images = productResponse.images();
+
+        if (images != null) {
+            for (int i = 0; i < images.size(); i++) {
+                product.addImage(new ProductImage(images.get(i), i));
+            }
+        }
+
+        return product;
     }
 
     private String createCategoryName(String categorySlug){

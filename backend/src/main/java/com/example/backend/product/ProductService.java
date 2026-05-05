@@ -5,7 +5,9 @@ import com.example.backend.product.dto.ProductCategoryResponse;
 import com.example.backend.product.dto.ProductResponse;
 import com.example.backend.product.dto.ProductsResponse;
 import com.example.backend.product.entity.Product;
+import com.example.backend.product.entity.ProductImage;
 import com.example.backend.product.repository.ProductRepository;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -57,7 +59,11 @@ public class ProductService {
             map.putIfAbsent(product.getCategorySlug(), dto);
         }
 
-        return new ArrayList<>(map.values());
+        return new ArrayList<>(map.values())
+                .stream()
+                .sorted((a, b) -> a.name().compareToIgnoreCase(b.name()))
+                .toList();
+
 
         /*
 
@@ -76,6 +82,12 @@ public class ProductService {
     }
 
     private ProductResponse mapToResponse(Product product) {
+
+        List<String> images = product.getImages().stream()
+                .sorted((a, b) -> a.getPosition().compareTo((b.getPosition())))
+                .map(ProductImage::getImageUrl)
+                .toList();
+
         return new ProductResponse(
                 product.getId(),
                 product.getTitle(),
@@ -86,7 +98,14 @@ public class ProductService {
                 product.getStock(),
                 product.getBrand(),
                 product.getCategorySlug(),
-                product.getThumbnail()
+                product.getCategoryName(),
+                product.getThumbnail(),
+                images,
+                product.getReviewCount(),
+                product.getAvailabilityStatus(),
+                product.getShippingInformation(),
+                product.getWarrantyInformation(),
+                product.getReturnPolicy()
         );
     }
 }

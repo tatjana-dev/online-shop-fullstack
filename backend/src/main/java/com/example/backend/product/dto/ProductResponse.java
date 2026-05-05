@@ -1,6 +1,7 @@
 package com.example.backend.product.dto;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 public record ProductResponse(
         Long id,
@@ -11,7 +12,14 @@ public record ProductResponse(
         BigDecimal rating,
         Integer stock,
         String brand,
-        String category,
-        String thumbnail
+        String categorySlug,
+        String categoryName,
+        String thumbnail,
+        List<String> images,
+        Integer reviewCount,
+        String availabilityStatus,
+        String shippingInformation,
+        String warrantyInformation,
+        String returnPolicy
 ) {
 }

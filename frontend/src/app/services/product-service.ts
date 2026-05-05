@@ -37,7 +37,7 @@ export class ProductService {
         const categoryRequests = categories.map((category) =>
           this.httpClient
             .get<ProductsResponse>(
-              `${this.baseUrl}/category/${category.slug}?limit=1&select=thumbnail`,
+              `${this.baseUrl}/category/${category.slug}`,
             )
             .pipe(
               map(
