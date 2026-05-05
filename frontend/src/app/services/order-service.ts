@@ -1,5 +1,4 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { OrderModel } from '../models/order-model';
 import { HttpClient } from '@angular/common/http';
 import { CreateOrderRequest } from '../models/create-order-request';
 import { Observable } from 'rxjs';

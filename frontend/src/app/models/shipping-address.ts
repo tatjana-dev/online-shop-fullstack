@@ -1,6 +1,6 @@
 export interface ShippingAddress {
-  street: string,
-  city: string,
-  zipCode: string,
-  country: string,
+  shippingStreet: string,
+  shippingCity: string,
+  shippingZipCode: string,
+  shippingCountry: string,
 }

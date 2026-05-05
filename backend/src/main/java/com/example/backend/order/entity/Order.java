@@ -31,13 +31,38 @@ public class Order {
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OrderItem> items = new ArrayList<>();
 
+    @Column(nullable = false)
+    private String shippingStreet;
+
+    @Column(nullable = false)
+    private String shippingCity;
+
+    @Column(nullable = false)
+    private String shippingZipCode;
+
+    @Column(nullable = false)
+    private String shippingCountry;
+
+    @Column(nullable = false)
+    private String paymentMethod;
+
     protected Order() {}
 
-    public Order(User user){
+    public Order(User user,
+                 String shippingStreet,
+                 String shippingCity,
+                 String shippingZipCode,
+                 String shippingCountry,
+                 String paymentMethod) {
         this.user = user;
         this.orderStatus = OrderStatus.CREATED;
         this.createdAt = Instant.now();
         this.totalPrice = BigDecimal.ZERO;
+        this.shippingStreet = shippingStreet;
+        this.shippingCity = shippingCity;
+        this.shippingZipCode = shippingZipCode;
+        this.shippingCountry = shippingCountry;
+        this.paymentMethod = paymentMethod;
     }
 
     public void addItem(OrderItem item){
@@ -69,4 +94,22 @@ public class Order {
     public List<OrderItem> getItems() {
         return items;
     }
+
+    public String getShippingStreet() {
+        return shippingStreet;
+    }
+
+    public String getShippingCity() {
+        return shippingCity;
+    }
+    public String getShippingZipCode() {
+        return shippingZipCode;
+    }
+    public String getShippingCountry() {
+        return shippingCountry;
+    }
+    public String getPaymentMethod() {
+        return paymentMethod;
+    }
+
 }

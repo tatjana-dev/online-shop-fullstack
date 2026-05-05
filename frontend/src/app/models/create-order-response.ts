@@ -1,9 +1,13 @@
+import { ShippingAddress } from './shipping-address';
+
 export interface CreateOrderResponse {
   id: number;
   status: string;
-  createdAt: Date;
+  createdAt: string;
   totalPrice: number;
-  items: OrderItemResponse[]
+  items: OrderItemResponse[],
+  shippingAddress: ShippingAddress,
+  paymentMethod: string
 }
 
 export interface OrderItemResponse {

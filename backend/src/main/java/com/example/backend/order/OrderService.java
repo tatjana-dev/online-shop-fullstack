@@ -4,6 +4,7 @@ import com.example.backend.common.exception.ResourceNotFoundException;
 import com.example.backend.order.dto.CreateOrderRequest;
 import com.example.backend.order.dto.OrderItemResponse;
 import com.example.backend.order.dto.OrderResponse;
+import com.example.backend.order.dto.ShippingAddressResponse;
 import com.example.backend.order.entity.Order;
 import com.example.backend.order.entity.OrderItem;
 import com.example.backend.order.repository.OrderRepository;
@@ -37,7 +38,13 @@ public class OrderService {
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         //Order erstellen
-        Order order = new Order(user);
+        Order order = new Order(
+                user,
+                orderRequest.shippingAddress().shippingStreet(),
+                orderRequest.shippingAddress().shippingCity(),
+                orderRequest.shippingAddress().shippingZipCode(),
+                orderRequest.shippingAddress().shippingCountry(),
+                orderRequest.paymentMethod());
 
         //Items hinzufügen
         orderRequest.items().forEach(orderItemRequest -> {
@@ -81,12 +88,21 @@ public class OrderService {
             orderItemResponses.add(this.mapToOrderItemResponse(item));
                 });
 
+        ShippingAddressResponse shippingAddressResponse = new ShippingAddressResponse(
+                orderEntity.getShippingStreet(),
+                orderEntity.getShippingCity(),
+                orderEntity.getShippingZipCode(),
+                orderEntity.getShippingCountry()
+        );
+
         return new OrderResponse(
                 orderEntity.getId(),
                 orderEntity.getOrderStatus().name(),
                 orderEntity.getCreatedAt(),
                 orderEntity.getTotalPrice(),
-                orderItemResponses
+                orderItemResponses,
+                shippingAddressResponse,
+                orderEntity.getPaymentMethod()
         );
     }
 }

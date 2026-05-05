@@ -22,18 +22,18 @@
 
       <p>
         <strong>Date:</strong>
-        {{ orderResponse()!.createdAt | date:'medium' }}
+        {{ orderResponse()!.createdAt | date:'short' }}
       </p>
 
       <h2>Shipping Address</h2>
-      <!--
-      <p>{{ orderResponse()!.shippingAddress.street }}</p>
+
+      <p>{{ orderResponse()!.shippingAddress.shippingStreet }}</p>
       <p>
-        {{ orderResponse()!.shippingAddress.zipCode }}
-        {{ orderResponse()!.shippingAddress.city }}
+        {{ orderResponse()!.shippingAddress.shippingZipCode }}
+        {{ orderResponse()!.shippingAddress.shippingCity }}
       </p>
-      <p>{{ orderResponse()!.shippingAddress.country }}</p>
-      -->
+      <p>{{ orderResponse()!.shippingAddress.shippingCountry }}</p>
+
     </section>
 
 

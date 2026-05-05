@@ -26,8 +26,6 @@ import { OrderItemDisplayModel } from '../../models/order-item-display-model';
 export class CheckOutPage {
   //Order Items
   cartStore = inject(CartStore);
-  //UserDaten
-  authService = inject(AuthService);
   userStore = inject(UserStore);
   orderService = inject(OrderService);
   router = inject(Router);
@@ -98,14 +96,12 @@ export class CheckOutPage {
       return;
     }
 
-    /*
     const shippingAddress: ShippingAddress = {
-      street: this.street.value!,
-      city: this.city.value!,
-      zipCode: this.zipCode.value!,
-      country: this.country.value!,
+      shippingStreet: this.street.value!,
+      shippingCity: this.city.value!,
+      shippingZipCode: this.zipCode.value!,
+      shippingCountry: this.country.value!,
     }
-     */
 
     const cartItems = this.cartStore.cartItems();
 
@@ -120,7 +116,9 @@ export class CheckOutPage {
     });
 
     const orderRequest: CreateOrderRequest = {
-      items: orderItemRequests
+      items: orderItemRequests,
+      shippingAddress: shippingAddress,
+      paymentMethod: this.paymentMethod.value!,
     };
 
 
