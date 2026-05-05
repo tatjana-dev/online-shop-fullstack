@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { CartStore } from '../../services/cart-store';
 import { AuthService } from '../../services/auth-service';
 import { OrderService } from '../../services/order-service';
@@ -9,17 +9,19 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatButtonModule } from '@angular/material/button';
-import { OrderItem} from '../../components/order-item/order-item';
-import { PriceSummary} from '../../components/price-summary/price-summary';
-import { OrderModel} from '../../models/order-model';
-import { ShippingAddress} from '../../models/shipping-address';
+import { OrderItemDisplay } from '../../components/order-item-display/order-item-display';
+import { PriceSummary } from '../../components/price-summary/price-summary';
+import { ShippingAddress } from '../../models/shipping-address';
 import { UserStore } from '../../services/user-store';
+import { CreateOrderItemRequest, CreateOrderRequest } from '../../models/create-order-request';
+import { ApiErrorResponse } from '../../models/api-error-response';
+import { OrderItemDisplayModel } from '../../models/order-item-display-model';
 
 @Component({
   selector: 'app-check-out-page',
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatButtonModule, OrderItem, PriceSummary],
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatRadioModule, MatButtonModule, PriceSummary, OrderItemDisplay],
   templateUrl: './check-out-page.html',
-  styleUrl: './check-out-page.css',
+  styleUrl: './check-out-page.css'
 })
 export class CheckOutPage {
   //Order Items
@@ -34,6 +36,17 @@ export class CheckOutPage {
   orderError = '';
   submitted = false;
 
+  orderItemDisplayItems = computed<OrderItemDisplayModel[]>(() =>
+  this.cartStore.cartItems().map((item)=> ({
+    productId: item.productId,
+    productName: item.productName,
+    price: item.price,
+    quantity: item.quantity,
+    thumbnail: item.thumbnail,
+    lineTotal: item.price * item.quantity,
+  }))
+  );
+
   checkoutForm = new FormGroup({
     firstName: new FormControl(this.user?.firstName ?? '', [Validators.required]),
     lastName: new FormControl(this.user?.lastName ?? '', [Validators.required]),
@@ -42,8 +55,8 @@ export class CheckOutPage {
     city: new FormControl('', [Validators.required]),
     zipCode: new FormControl('', [Validators.required]),
     country: new FormControl('', [Validators.required]),
-    paymentMethod: new FormControl('', [Validators.required]),
-  })
+    paymentMethod: new FormControl('', [Validators.required])
+  });
 
   get street() {
     return this.checkoutForm.controls.street;
@@ -70,48 +83,63 @@ export class CheckOutPage {
     this.orderError = '';
     const currentUser = this.userStore.currentUser();
 
-    if(this.checkoutForm.invalid) {
+    if (this.checkoutForm.invalid) {
       this.orderError = 'Please complete all required fields.';
       return;
     }
 
-    if(!currentUser) {
+    if (!currentUser) {
       this.orderError = 'You must be logged in to place an order.';
       return;
     }
 
-    if(this.cartStore.cartItems().length === 0){
+    if (this.cartStore.cartItems().length === 0) {
       this.orderError = 'Your cart is empty.';
       return;
     }
 
+    /*
     const shippingAddress: ShippingAddress = {
       street: this.street.value!,
       city: this.city.value!,
       zipCode: this.zipCode.value!,
       country: this.country.value!,
     }
+     */
 
-    const order: OrderModel = {
-      id: crypto.randomUUID(),
-      createdAt: new Date().toISOString(),
-      customer: currentUser,
-      shippingAddress: shippingAddress,
-      paymentMethod: this.paymentMethod.value!,
-      items: this.cartStore.cartItems(),
-      totalAmount: this.cartStore.totalPrice()
-    }
+    const cartItems = this.cartStore.cartItems();
 
-    try {
-      this.orderService.placeOrder(order)
-      this.cartStore.clearCart()
-      void this.router.navigate(['/order-success'])
-    } catch (error) {
-      if (error instanceof Error) {
-        this.orderError = error.message;
-      } else {
-        this.orderError = "Order could not be placed.";
-      }
-    }
-  }
+    let orderItemRequests: CreateOrderItemRequest[] = [];
+
+    cartItems.forEach(item => {
+      const cartItemRequest: CreateOrderItemRequest = {
+        productId: item.productId,
+        quantity: item.quantity
+      };
+      orderItemRequests.push(cartItemRequest);
+    });
+
+    const orderRequest: CreateOrderRequest = {
+      items: orderItemRequests
+    };
+
+
+    this.orderService.placeOrder(orderRequest).subscribe({
+        next: (response) => {
+          this.orderService.setOrderResponse(response);
+          this.cartStore.clearCart();
+          void this.router.navigate(['/order-success']);
+        },
+        error: error => {
+          const apiError = error.error as ApiErrorResponse;
+
+          if (apiError.errors?.length) {
+            this.orderError = apiError.errors.join(' ');
+            return;
+          }
+
+          this.orderError = error.message ?? 'Order could not be placed';
+        }
+      })
+}
 }

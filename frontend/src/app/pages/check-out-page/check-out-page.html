@@ -64,8 +64,8 @@
     @if (cartStore.cartItems().length === 0) {
       <p>Your cart is empty.</p>
     } @else {
-      @for (item of cartStore.cartItems(); track item.productId) {
-        <app-order-item [item]="item"></app-order-item>
+      @for (item of orderItemDisplayItems(); track item.productId) {
+        <app-order-item-display [item]="item"></app-order-item-display>
       }
     }
     <app-price-summary [itemTotal]="cartStore.totalItems()" [totalPrice]="cartStore.totalPrice()"></app-price-summary>

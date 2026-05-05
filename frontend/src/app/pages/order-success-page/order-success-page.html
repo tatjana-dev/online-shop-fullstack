@@ -1,6 +1,6 @@
 
 
-@if (!order()) {
+@if (!orderResponse()) {
   <p>No order found.</p>
 } @else {
   <section class="success-header">
@@ -17,28 +17,30 @@
 
       <p>
         <strong>Order ID:</strong>
-        {{ order()!.id }}
+        {{ orderResponse()!.id }}
       </p>
 
       <p>
         <strong>Date:</strong>
-        {{ order()!.createdAt | date:'medium' }}
+        {{ orderResponse()!.createdAt | date:'medium' }}
       </p>
 
       <h2>Shipping Address</h2>
-
-      <p>{{ order()!.shippingAddress.street }}</p>
+      <!--
+      <p>{{ orderResponse()!.shippingAddress.street }}</p>
       <p>
-        {{ order()!.shippingAddress.zipCode }}
-        {{ order()!.shippingAddress.city }}
+        {{ orderResponse()!.shippingAddress.zipCode }}
+        {{ orderResponse()!.shippingAddress.city }}
       </p>
-      <p>{{ order()!.shippingAddress.country }}</p>
+      <p>{{ orderResponse()!.shippingAddress.country }}</p>
+      -->
     </section>
+
 
     <section class="order-summary-card">
       <app-price-summary
         [itemTotal]="totalItems()"
-        [totalPrice]="order()!.totalAmount"
+        [totalPrice]="orderResponse()!.totalPrice"
       />
     </section>
   </div>
@@ -46,8 +48,8 @@
   <section class="order-items-section">
     <h2>Items</h2>
 
-    @for (item of order()!.items; track item.productId) {
-      <app-order-item [item]="item" />
+    @for (item of orderItemDisplayItems(); track item.productId) {
+      <app-order-item-display [item]="item" />
     }
   </section>
 }
