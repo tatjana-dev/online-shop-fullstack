@@ -3,10 +3,11 @@ import { inject } from '@angular/core';
 import { UserStore } from '../services/user-store';
 
 export const authGuard: CanActivateFn = (route, state) => {
-  const userStore = inject(UserStore);
   const router = inject(Router);
 
-  if (userStore.isLoggedIn()){
+  const token = localStorage.getItem('token');
+
+  if (token) {
     return true;
   }
 

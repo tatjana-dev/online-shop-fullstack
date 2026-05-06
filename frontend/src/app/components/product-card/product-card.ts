@@ -4,6 +4,7 @@ import { MatCard, MatCardActions, MatCardImage, MatCardTitle, MatCardSubtitle, M
 import {MatIconModule} from '@angular/material/icon';
 import { ProductModel } from '../../models/product-model';
 import { RouterLink } from '@angular/router';
+import { CurrencyPipe } from '@angular/common';
 
 @Component({
   selector: 'app-product-card',
@@ -17,6 +18,7 @@ import { RouterLink } from '@angular/router';
     MatCardContent,
     MatIconModule,
     RouterLink,
+    CurrencyPipe,
   ],
   templateUrl: './product-card.html',
   styleUrl: './product-card.css',
@@ -27,6 +29,6 @@ export class ProductCard {
 
   onAddToCart(event: MouseEvent) {
     event.stopPropagation();
-    this.addToCart.emit(this.product())
+    this.addToCart.emit(this.product());
   }
 }

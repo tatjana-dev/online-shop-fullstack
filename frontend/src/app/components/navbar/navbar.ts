@@ -39,6 +39,11 @@ export class Navbar {
 
     if (currentUrl.startsWith("/checkout")) {
       void this.router.navigate(['/cart']);
+      return;
+    }
+
+    if (currentUrl.startsWith("/my-orders")) {
+      void this.router.navigate(['/']);
     }
   }
 }

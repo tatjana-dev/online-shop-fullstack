@@ -2,7 +2,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { CreateOrderRequest } from '../models/create-order-request';
 import { Observable } from 'rxjs';
-import { CreateOrderResponse } from '../models/create-order-response';
+import { OrderResponse } from '../models/order-response';
 
 @Injectable({
   providedIn: 'root',
@@ -12,28 +12,18 @@ export class OrderService {
   private http: HttpClient = inject(HttpClient);
   private readonly baseUrl = 'http://localhost:8080/api/orders';
 
-  private readonly _orderResponse = signal<CreateOrderResponse | null>(null);
+  private readonly _orderResponse = signal<OrderResponse | null>(null);
   readonly orderResponse = this._orderResponse.asReadonly();
 
-  /*
-  private readonly _lastOrder = signal<OrderModel | null>(null);
-  readonly lastOrder = this._lastOrder.asReadonly();
-
-  placeOrder(order: OrderModel) {
-    this._lastOrder.set(order);
+  placeOrder(orderData: CreateOrderRequest): Observable<OrderResponse> {
+    return this.http.post<OrderResponse>(`${this.baseUrl}`, orderData);
   }
 
-  clearLastOrder(): void {
-    this._lastOrder.set(null);
-  }
-
-   */
-
-  placeOrder(orderData: CreateOrderRequest): Observable<CreateOrderResponse> {
-    return this.http.post<CreateOrderResponse>(`${this.baseUrl}`, orderData);
-  }
-
-  setOrderResponse(response: CreateOrderResponse): void {
+  setOrderResponse(response: OrderResponse): void {
     this._orderResponse.set(response);
+  }
+
+  getMyOrders(): Observable<OrderResponse[]> {
+    return this.http.get<OrderResponse[]>(`${this.baseUrl}/my`);
   }
 }

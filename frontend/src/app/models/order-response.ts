@@ -1,6 +1,6 @@
 import { ShippingAddress } from './shipping-address';
 
-export interface CreateOrderResponse {
+export interface OrderResponse {
   id: number;
   status: string;
   createdAt: string;

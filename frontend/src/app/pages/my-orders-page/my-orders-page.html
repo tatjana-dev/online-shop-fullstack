@@ -1,0 +1,47 @@
+<h1>My Orders</h1>
+
+@if (orders().length === 0) {
+  <p>No orders yet.</p>
+} @else {
+  @for (order of orders(); track order.id) {
+    <section class="order-card">
+      <div class="order-header">
+        <div>
+          <h2>Order #{{ order.id }}</h2>
+          <p>{{ order.createdAt | date:'short' }}</p>
+        </div>
+
+        <div class="order-meta">
+          <span class="status">{{ order.status }}</span>
+          <div class="total-block">
+            <span>Total</span>
+            <strong>{{ order.totalPrice | currency:'EUR' }}</strong>
+          </div>
+        </div>
+      </div>
+
+      @for (item of mapOrderItems(order); track item.productId){
+        <app-order-item-display [item]="item"></app-order-item-display>
+      }
+
+      <div class="order-footer">
+        <div class="payment-info">
+          <p><strong>Payment</strong></p>
+          <p>{{ formatPaymentMethod(order.paymentMethod) }}</p>
+        </div>
+
+        <div class="shipping-address">
+          <p><strong>Shipping Address</strong></p>
+          <p>{{ order.shippingAddress.shippingStreet }}</p>
+          <p>
+            {{ order.shippingAddress.shippingZipCode }}
+            {{ order.shippingAddress.shippingCity }}
+          </p>
+          <p>{{ order.shippingAddress.shippingCountry }}</p>
+        </div>
+      </div>
+    </section>
+  }
+}
+
+
