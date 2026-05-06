@@ -3,7 +3,8 @@
 
 # ENV
 .env
-*.env
+.env.*
+!.env.example
 
 # FRONTEND
 frontend/node_modules/

@@ -39,7 +39,6 @@ export class LoginPage {
   }
 
   onLogin() {
-    console.log("Login clicked")
     this.submitted = true;
     this.authError.set("")
 

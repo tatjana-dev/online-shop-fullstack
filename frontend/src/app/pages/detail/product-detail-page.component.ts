@@ -62,7 +62,7 @@ export class ProductDetailPage {
         this.product.set(response);
       },
       error: (error) => {
-        console.log('Fehler beim Laden: ', error);
+        console.error('Fehler beim Laden: ', error);
         this.loadingError.set('Products could not be loaded.')
       },
     });

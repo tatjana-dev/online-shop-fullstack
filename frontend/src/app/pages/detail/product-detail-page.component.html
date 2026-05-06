@@ -1,10 +1,10 @@
 
 @if (product(); as product) {
-  <app-breadcrumbs [category]="product.categorySlug ?? null" [productTitle]="product.title ?? null"></app-breadcrumbs>
+  <app-breadcrumbs [category]="product.categorySlug" [productTitle]="product.title"></app-breadcrumbs>
   <section class="product-layout">
     <!-- Image-->
     <div class="image">
-      <img [src]="product.images?.[0]">
+      <img [src]="product.images[0]">
     </div>
 
     <!-- Product Infos-->
