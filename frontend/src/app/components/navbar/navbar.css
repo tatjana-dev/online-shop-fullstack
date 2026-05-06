@@ -94,6 +94,27 @@ button mat-icon,
   display: none;
 }
 
+.user-section button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+}
+
+.user-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1;
+}
+
+.dropdown-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+}
+
 /*  Mobile */
 
 @media (max-width: 576px) {
@@ -116,11 +137,10 @@ button mat-icon,
     font-size: 1rem;
   }
 
-  .desktop-only,
-  .welcome-text,
-  .logout-button {
+  .desktop-only {
     display: none;
   }
+
 
   .mobile-only {
     display: inline-flex;

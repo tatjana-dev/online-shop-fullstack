@@ -25,12 +25,19 @@
     @if (userStore.isLoggedIn()) {
       <!--Desktop-->
       <div class="user-section desktop-only">
-        <mat-icon fontSet="material-symbols-outlined">account_circle</mat-icon>
-        <span class="welcome-text">
-          Hello, {{ userStore.currentUser()?.firstName }}
-        </span>
-        <button mat-button class="logout-button" (click)="onLogout()">
-          Logout
+        <button mat-button [matMenuTriggerFor]="userMenu">
+          <mat-icon fontSet="material-symbols-outlined">
+            account_circle
+          </mat-icon>
+
+          <span class="user-label">
+            Hello, {{ userStore.currentUser()?.firstName }}
+            <mat-icon
+              class="dropdown-icon"
+              fontSet="material-symbols-outlined">
+              expand_more
+            </mat-icon>
+          </span>
         </button>
       </div>
       <!-- Mobile-->
@@ -38,6 +45,9 @@
         <mat-icon fontSet="material-symbols-outlined">account_circle</mat-icon>
       </button>
       <mat-menu #userMenu="matMenu">
+        <button mat-menu-item routerLink="/my-orders">
+          My Orders
+        </button>
         <button mat-menu-item (click)="onLogout()">
           Logout
         </button>
